@@ -1,0 +1,17 @@
+/originals/
+/.work/
+/.cache/
+/.venv/
+__pycache__/
+.DS_Store
+.idea/
+*.djvu
+*.djv
+*.pdf
+*.xlsx
+*.xlsm
+*.xls
+*.ged
+*.gedcom
+.env
+.env.*

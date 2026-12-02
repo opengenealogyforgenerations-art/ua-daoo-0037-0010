@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 CASE = "0037_10_0040_DAOO"
 CASE_PAGE = "case-0040.html"
+RECORDS = f"records/{CASE.removesuffix('_DAOO')}"
+BIRTHS = f"{RECORDS}/births.csv"
+STRUCTURE = f"{RECORDS}/structure.csv"
 REVIEW = {
     "pending": "Visual review pending",
     "ai_reviewed": "Reviewed by AI",
@@ -75,13 +78,11 @@ def archive_link(url):
 
 def main():
     sources = read_csv("sources.csv")
-    records = read_csv(f"records/{CASE}.csv")
     progress = read_csv(f"progress/{CASE}.csv")
     source = next(item for item in sources if item["delo"] == "40")
-    records = [row for row in records if row["source_id"] == source["source_id"]]
+    events = [row for row in read_csv(BIRTHS) if row["source_id"] == source["source_id"]]
+    structural = [row for row in read_csv(STRUCTURE) if row["source_id"] == source["source_id"]]
     frames = {int(row["frame"]) for row in progress if row["source_id"] == source["source_id"]}
-    events = [row for row in records if row["row_type"] == "birth_baptism"]
-    structural = [row for row in records if row["row_type"] == "structural"]
     coverage = f"Frames {min(frames)}–{max(frames)} ({len(frames)} cataloged), {len(events)} birth and baptism entries."
     catalog_rows = []
     for item in sources:
@@ -124,13 +125,15 @@ def main():
 <p>State Archives of Odesa Region · Fond 37 · Inventory 10 · Case 40</p></header>
 <main><p>{escape(coverage)} Dates use the source calendar. The review column identifies
 unresolved readings and entries awaiting visual review.</p>
-<p>{archive_link(source["source_url"])} · <a href="case-0040.csv" download>Download transcription CSV</a></p>
+<p>{archive_link(source["source_url"])} · <a href="case-0040.csv" download>Download births and baptisms CSV</a> ·
+<a href="case-0040-structure.csv" download>Download headings, annotations and totals CSV</a></p>
 {event_table}
 {structure_table}</main>"""
     DOCS.mkdir(exist_ok=True)
     (DOCS / "index.html").write_text(page("DAOO · Fond 37, inventory 10", "Catalog of selected metrical books.", index), encoding="utf-8")
     (DOCS / CASE_PAGE).write_text(page("DAOO · Case 40 · Metrical book", coverage, case_body), encoding="utf-8")
-    (DOCS / "case-0040.csv").write_bytes((ROOT / f"records/{CASE}.csv").read_bytes())
+    (DOCS / "case-0040.csv").write_bytes((ROOT / BIRTHS).read_bytes())
+    (DOCS / "case-0040-structure.csv").write_bytes((ROOT / STRUCTURE).read_bytes())
     (DOCS / ".nojekyll").touch()
 
 

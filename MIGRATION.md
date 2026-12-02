@@ -2,6 +2,8 @@
 
 ## Scope and baseline
 
+The baseline below describes the initial import. The current records are grouped in the [case directory](records/0037_10_0040/), as documented in the [case schema](records/README.md).
+
 The worksheet `0037_10_0040_DAOO` in `Metricheskaya_kniga_1873 (1).xlsx` contains 13 columns and 170 nonempty data rows across frames 1–36. There are 126 birth and baptism entries and 44 structural or other rows. The sheet has nine multiline data rows, no formulas, and no merged ranges. Its filter spans A1:M171. The case worksheet gives 1882. The remaining worksheets are outside this migration.
 
 The existing CSV covers workbook rows 2–20 and frames 1–4. It has 11 event entries and eight structural items. The remaining workbook baseline is 151 rows, including 115 event entries and 36 other rows, across frames 5–36.

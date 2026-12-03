@@ -1,6 +1,6 @@
 # Case 40 CSV schema
 
-Case 40 records live under `records/0037_10_0040/`. The `births.csv` file contains birth and baptism entries, and `structure.csv` contains covers, headings, totals and other structural items. Add `marriages.csv` and `deaths.csv` when those sections are transcribed, with schemas based on their source columns. The case uses one ledger at `progress/0037_10_0040_DAOO.csv`.
+Case 40 records live under `records/0037_10_0040/`. The `births.csv`, `marriages.csv`, and `deaths.csv` files contain birth and baptism, marriage, and death and burial entries, respectively. The `structure.csv` file contains covers, headings, totals, and other structural items. The case uses one ledger at `progress/0037_10_0040_DAOO.csv`.
 
 Use UTF-8, comma separators, and standard CSV quoting. Preserve line breaks within quoted fields and keep columns in header order. Empty fields represent values absent from the source or worksheet. Preserve imported uncertainty markers such as `[reading?]` and `[неразборчиво]`. For new transcriptions, use `[?]` and `[illegible]` as specified in the shared instructions.
 

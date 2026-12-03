@@ -8,7 +8,7 @@ This repository is part of Open Genealogy for Generations, a volunteer, non-comm
 
 | Case | DjVu frames | Transcription coverage |
 | --- | ---: | --- |
-| 40 (1882) | 299 | Frames 1–53 in CSV, including 192 birth and baptism entries. Frames 5–36 await visual review. |
+| 40 (1882) | 299 | Initial transcription covers all 299 frames and includes 1,218 metrical entries. Imported frames 5–36 and uncertain readings remain open for visual review. |
 | 52 | 310 | Source registered. Title and dates pending verification. |
 | 65 | 191 | Source registered. Title and dates pending verification. |
 
@@ -22,7 +22,7 @@ Contributions should cite the source ID, DjVu frame and archival leaf where visi
 
 | Справа | Кадрів DjVu | Стан опрацювання |
 | --- | ---: | --- |
-| 40 (1882) | 299 | Кадри 1–53 у CSV, зокрема 192 записи про народження та хрещення. Кадри 5–36 очікують візуальної перевірки. |
+| 40 (1882) | 299 | Первинне розшифрування охоплює всі 299 кадрів і містить 1 218 метричних записів. Імпортовані кадри 5–36 і сумнівні прочитання потребують візуальної перевірки. |
 | 52 | 310 | Джерело внесено до реєстру. Назва й дати потребують перевірки. |
 | 65 | 191 | Джерело внесено до реєстру. Назва й дати потребують перевірки. |
 
